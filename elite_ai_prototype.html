@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite AI — Mr Siden</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b30;--panel2:#19243d;--line:#293653;--text:#edf2ff;--muted:#9aa8c4;--accent:#8b9cff;--green:#5bd6a0;--amber:#f4c36a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1020,#111a31);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#10162b;font-weight:700}
+button.secondary{background:#25324f;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{height:44px;width:44px;border-radius:14px;background:#29375c;display:grid;place-items:center;font-size:22px}
+h1,h2,h3,p{margin-top:0}h1{font-size:25px;margin-bottom:2px}h2{font-size:19px}small,.muted{color:var(--muted)}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted)}
+.card{background:rgba(19,27,48,.94);border:1px solid var(--line);border-radius:17px;padding:18px}
+.login{max-width:440px;margin:9vh auto}.login .field{margin:14px 0}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1528;color:var(--text)}
+.full{width:100%}.notice{font-size:13px;color:var(--amber);background:#332b1b;border:1px solid #65502b;padding:12px;border-radius:10px;margin-top:15px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}.side{align-self:start}.nav{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;color:var(--muted);font-weight:600}.nav.active,.nav:hover{background:var(--panel2);color:var(--text)}
+.main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat strong{display:block;font-size:26px;margin-top:5px}.stat span{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.account{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.account:last-child{border:0}
+.status{color:var(--amber);font-size:12px}.empty{padding:26px 12px;text-align:center;color:var(--muted)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.toggle:last-child{border:0}
+.switch{width:44px;height:25px;border-radius:20px;background:#35415b;padding:3px;display:inline-flex;align-items:center}.switch i{width:19px;height:19px;border-radius:50%;background:white;display:block;transition:.15s}.switch.on{background:#347c68;justify-content:flex-end}
+.hidden{display:none!important}.foot{margin-top:18px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:760px){.wrap{padding:16px}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:6px}.nav{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="login" class="card login">
+    <div class="brand"><div class="logo">✦</div><div><h1>ELITE AI</h1><small>Private command centre</small></div></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h2>Administrator sign in</h2>
+    <p class="muted">Welcome, Mr Siden. This is a local visual prototype.</p>
+    <form id="loginForm">
+      <div class="field"><label for="email">Administrator email</label><input id="email" type="email" value="sidenkipkoech@gmail.com" autocomplete="username" required></div>
+      <div class="field"><label for="password">Demo password</label><input id="password" type="password" placeholder="Enter any password to preview" autocomplete="current-password" required></div>
+      <button class="full" type="submit">Open dashboard</button>
+    </form>
+    <div class="notice">Prototype only: this sign-in screen does not create or verify an account. Do not enter a real password. Production authentication must use a secure server.</div>
+  </section>
+
+  <section id="app" class="hidden">
+    <header class="top">
+      <div class="brand"><div class="logo">✦</div><div><h1>ELITE AI</h1><small>Mr Siden's AI command centre</small></div></div>
+      <div style="display:flex;align-items:center;gap:10px"><span class="pill">SUPER ADMIN · DEMO</span><button class="secondary" id="logout">Sign out</button></div>
+    </header>
+    <div class="layout">
+      <aside class="card side">
+        <button class="nav active" data-page="overview">▦ &nbsp; Overview</button>
+        <button class="nav" data-page="inbox">✉ &nbsp; AI Inbox</button>
+        <button class="nav" data-page="accounts">◉ &nbsp; WhatsApp accounts</button>
+        <button class="nav" data-page="automation">✧ &nbsp; AI automation</button>
+        <button class="nav" data-page="customers">♙ &nbsp; Customers</button>
+        <button class="nav" data-page="settings">⚙ &nbsp; Settings</button>
+      </aside>
+      <main class="main">
+        <div class="welcome"><div><h2 id="pageTitle">Welcome, Mr Siden 👋</h2><p class="muted" id="pageDesc">Here is the current overview of your Elite AI workspace.</p></div><span class="pill">Connection setup pending</span></div>
+        <div id="overviewPage">
+          <div class="stats">
+            <div class="card stat"><span>Connected accounts</span><strong>0 / 2</strong></div>
+            <div class="card stat"><span>Conversations synced</span><strong>0</strong></div>
+            <div class="card stat"><span>AI replies sent</span><strong>0</strong></div>
+            <div class="card stat"><span>Automation</span><strong style="font-size:19px;color:var(--amber)">Paused</strong></div>
+          </div>
+          <div class="grid2">
+            <div class="card"><h2>WhatsApp connections</h2>
+              <div class="account"><div><b>Account 1</b><br><small>Regular WhatsApp · planned migration/official connection</small></div><span class="status">Not connected</span></div>
+              <div class="account"><div><b>Account 2</b><br><small>Second business number · future connection</small></div><span class="status">Not connected</span></div>
+              <p class="muted" style="font-size:12px;margin:14px 0 0">No messages are being accessed or sent from this prototype.</p>
+            </div>
+            <div class="card"><h2>Quick controls</h2>
+              <div class="toggle"><div><b>AI auto-replies</b><br><small>Keep disabled until official setup</small></div><button class="secondary" disabled>Paused</button></div>
+              <div class="toggle"><div><b>Human approval</b><br><small>Review replies before sending</small></div><span style="color:var(--green)">Required</span></div>
+              <div class="toggle"><div><b>Escalation</b><br><small>Refer sensitive chats to Mr Siden</small></div><span style="color:var(--green)">Enabled by design</span></div>
+            </div>
+          </div>
+        </div>
+        <div id="inboxPage" class="card hidden"><h2>AI Inbox</h2><div class="empty">No conversations yet.<br>Connect an eligible WhatsApp Business Platform account before syncing messages.</div></div>
+        <div id="accountsPage" class="card hidden"><h2>WhatsApp accounts</h2><div class="account"><div><b>Personal number</b><br><small>Regular WhatsApp currently available on your phone</small></div><span class="status">Not connected</span></div><div class="account"><div><b>Second number</b><br><small>Reserved for a future official business connection</small></div><span class="status">Not configured</span></div><div class="notice">The supported automation route is the official WhatsApp Business Platform. A regular WhatsApp account cannot simply be controlled by an unofficial web session.</div></div>
+        <div id="automationPage" class="card hidden"><h2>AI automation controls</h2><div class="toggle"><div><b>Automatic replies</b><br><small>Unavailable until the official connection and safeguards are configured.</small></div><span class="status">Paused</span></div><div class="toggle"><div><b>Approval before sending</b><br><small>Keep human review as the default.</small></div><span style="color:var(--green)">On</span></div><div class="toggle"><div><b>Escalate sensitive requests</b><br><small>Send complaints, payment disputes and unusual requests to the administrator.</small></div><span style="color:var(--green)">On</span></div></div>
+        <div id="customersPage" class="card hidden"><h2>Customer management</h2><div class="empty">No customer records have been imported.</div></div>
+        <div id="settingsPage" class="card hidden"><h2>Workspace settings</h2><div class="account"><div><b>Assistant identity</b><br><small>Mr Siden's business support assistant</small></div><span class="pill">Configured</span></div><div class="account"><div><b>Communication style</b><br><small>Professional · friendly · English, Kiswahili and Sheng</small></div><span class="pill">Configured</span></div><div class="account"><div><b>Administrator email</b><br><small>sidenkipkoech@gmail.com</small></div><span class="pill">For setup</span></div></div>
+        <div class="foot">Elite AI prototype · No live WhatsApp connection, message storage or real authentication.</div>
+      </main>
+    </div>
+  </section>
+</div>
+<script>
+const login=document.getElementById('login'), app=document.getElementById('app');
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();login.classList.add('hidden');app.classList.remove('hidden')});
+document.getElementById('logout').addEventListener('click',()=>{app.classList.add('hidden');login.classList.remove('hidden');document.getElementById('password').value=''});
+const titles={overview:['Welcome, Mr Siden 👋','Here is the current overview of your Elite AI workspace.'],inbox:['AI Inbox','Conversation review and reply drafts.'],accounts:['WhatsApp accounts','Manage the planned official connections.'],automation:['AI automation','Set safe approval and escalation rules.'],customers:['Customers','Customer records and relationship management.'],settings:['Settings','Configure your assistant and workspace.']};
+document.querySelectorAll('.nav').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));btn.classList.add('active');Object.keys(titles).forEach(k=>document.getElementById(k+'Page').classList.toggle('hidden',k!==btn.dataset.page));document.getElementById('pageTitle').textContent=titles[btn.dataset.page][0];document.getElementById('pageDesc').textContent=titles[btn.dataset.page][1]}));
+</script>
+</body>
+</html>
